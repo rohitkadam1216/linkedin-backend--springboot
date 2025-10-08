@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: ApiGateway
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: postService
+              uri: lb://POSTSERVICE
+              predicates:
+                - Path=/api/v1/post/**
+              filters:
+                - StripPrefix=2
+                - name: AuthenticationFilter
+
+            - id: userService
+              uri: lb://USERSERVICE
+              predicates:
+                - Path=/api/v1/user/**
+              filters:
+                - StripPrefix=2
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+jwt:
+  secretKey: 34wdkfdfd8sf8ds8ds8889fsd89sd8f7
+server:
+  port: 8086

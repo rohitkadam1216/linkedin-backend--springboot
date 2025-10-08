@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: userService
+  datasource:
+    url: jdbc:postgresql://localhost:5432/userDB
+    username: postgres
+    password: root
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+server:
+  port: 9020
+  servlet:
+    context-path: /user
+
+jwt:
+  secretKey: 34wdkfdfd8sf8ds8ds8889fsd89sd8f7
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+  instance:
+    prefer-ip-address: true
